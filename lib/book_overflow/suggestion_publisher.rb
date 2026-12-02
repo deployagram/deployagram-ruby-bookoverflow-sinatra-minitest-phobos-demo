@@ -16,12 +16,9 @@ module BookOverflow
       include Phobos::Producer
     end
 
-    # on_acknowledged: called with the topic once Phobos has delivered the record. The application does not use it. A
-    # test can set it to observe each record.
-    def initialize(brokers:, registry_url:, topic: DEFAULT_TOPIC, on_acknowledged: nil)
+    def initialize(brokers:, registry_url:, topic: DEFAULT_TOPIC)
       @registry_url = registry_url
       @topic = topic
-      @on_acknowledged = on_acknowledged
       configure_phobos(brokers)
     end
 
@@ -33,7 +30,6 @@ module BookOverflow
         subject: "#{@topic}-value",
       )
       SuggestionWriter.producer.publish(topic: @topic, payload: value)
-      @on_acknowledged&.call(@topic)
     end
 
     def close
