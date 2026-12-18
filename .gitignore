@@ -6,3 +6,6 @@ log/
 .env
 .deployagram
 log/
+
+# IntelliJ IDEA project files
+*.iml
